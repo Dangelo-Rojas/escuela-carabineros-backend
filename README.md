@@ -11,6 +11,13 @@ Microservicios en **Spring Boot 4 + MySQL** que usa la app móvil [escuela-carab
 | Dangelo Rojas Pinto | @Dangelo-Rojas |
 | Benjamin Bastias Perez | @BasZG |
 
+### Roles del equipo
+
+- **Dangelo Rojas:** implementación inicial de los microservicios Spring Boot, endpoints y persistencia MySQL.
+- **Benjamín Bastías:** pruebas unitarias de `UsuarioService` y `EvaluacionService` con Mockito, incluyendo reglas de cuentas, fechas y filtro por docente.
+
+Para ejecutar las pruebas sin iniciar MySQL, usar Java 21 y correr `./mvnw test` dentro de `ms-usuarios` y `ms-evaluaciones` por separado.
+
 ## 🧩 Microservicios
 
 | Microservicio | Puerto | Base de datos | Responsabilidad |
