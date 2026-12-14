@@ -25,8 +25,8 @@ public record UsuarioRequest(
         String password,
 
         @NotBlank(message = "El rol es obligatorio")
-        @Pattern(regexp = "Docente|Instructor|Administrador",
-                message = "El rol debe ser Docente, Instructor o Administrador")
+        @Pattern(regexp = "Instructor|Docente|Coordinador|Administrador",
+                message = "El rol debe ser Instructor, Docente, Coordinador o Administrador")
         String rol,
 
         Boolean activo
