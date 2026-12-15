@@ -12,6 +12,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
+import org.springframework.dao.DataIntegrityViolationException;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -31,10 +33,30 @@ class EvaluacionServiceTest {
     void crearSinFechaUsaFechaActual() {
         when(repository.save(any(Evaluacion.class))).thenAnswer(invocation -> invocation.getArgument(0));
         long antes = System.currentTimeMillis();
-        var resultado = service.crear(datos(null));
+        var resultado = service.crear(datos(null), null);
         long despues = System.currentTimeMillis();
         assertTrue(resultado.fecha() >= antes && resultado.fecha() <= despues);
         assertEquals("docente@esfocar.cl", resultado.docenteCorreo());
+    }
+
+    @Test
+    void reintentarDevuelveLaEvaluacionExistente() {
+        var clave = UUID.randomUUID();
+        var anterior = new Evaluacion();
+        anterior.setId(12L);
+        when(repository.findByClaveEnvio(clave.toString())).thenReturn(Optional.of(anterior));
+        assertEquals(12L, service.crear(datos(100L), clave).id());
+        verify(repository, never()).save(any());
+    }
+
+    @Test
+    void reintentosSimultaneosRecuperanLaMismaFila() {
+        var clave = UUID.randomUUID();
+        var anterior = new Evaluacion();
+        anterior.setId(13L);
+        when(repository.findByClaveEnvio(clave.toString())).thenReturn(Optional.empty()).thenReturn(Optional.of(anterior));
+        when(repository.save(any())).thenThrow(new DataIntegrityViolationException("clave duplicada"));
+        assertEquals(13L, service.crear(datos(100L), clave).id());
     }
 
     @Test
