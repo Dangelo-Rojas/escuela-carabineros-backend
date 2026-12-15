@@ -19,6 +19,14 @@ public class Evaluacion {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Los clientes antiguos no envían clave. MySQL admite varios NULL en un índice único.
+    @Column(name = "clave_envio", unique = true, length = 36)
+    private String claveEnvio;
+
+    public void setClaveEnvio(String claveEnvio) {
+        this.claveEnvio = claveEnvio;
+    }
+
     @Column(nullable = false, length = 120)
     private String rubrica;          // nombre de la rúbrica aplicada
 

@@ -4,9 +4,11 @@ import cl.duoc.msevaluaciones.dto.EvaluacionDTO;
 import cl.duoc.msevaluaciones.exception.RecursoNoEncontradoException;
 import cl.duoc.msevaluaciones.model.Evaluacion;
 import cl.duoc.msevaluaciones.repository.EvaluacionRepository;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 /** Lógica de negocio de las evaluaciones (CRUD). */
 @Service
@@ -30,11 +32,23 @@ public class EvaluacionService {
         return aDTO(obtener(id));
     }
 
-    public EvaluacionDTO crear(EvaluacionDTO dto) {
+    public EvaluacionDTO crear(EvaluacionDTO dto, UUID clave) {
+        String envio = clave == null ? null : clave.toString();
+        if (envio != null) {
+            var anterior = repository.findByClaveEnvio(envio);
+            if (anterior.isPresent()) return aDTO(anterior.get());
+        }
         Evaluacion nueva = new Evaluacion();
+        nueva.setClaveEnvio(envio);
         copiar(dto, nueva);
         nueva.setFecha(dto.fecha() != null ? dto.fecha() : System.currentTimeMillis());
-        return aDTO(repository.save(nueva));
+        try {
+            return aDTO(repository.save(nueva));
+        } catch (DataIntegrityViolationException error) {
+            // Dos reintentos simultáneos pueden haber consultado antes de la primera inserción.
+            if (envio == null) throw error;
+            return aDTO(repository.findByClaveEnvio(envio).orElseThrow(() -> error));
+        }
     }
 
     public EvaluacionDTO actualizar(Long id, EvaluacionDTO dto) {
