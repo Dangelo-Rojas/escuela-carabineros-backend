@@ -22,6 +22,10 @@ public class DataSeeder {
                     UsuarioService.hash("admin123"), "Administrador"));
             repository.save(new Usuario("Docente Demo", "docente@esfocar.cl",
                     UsuarioService.hash("demo123"), "Docente"));
+            repository.save(new Usuario("Coordinadora Académica", "coordinador@esfocar.cl",
+                    UsuarioService.hash("coord123"), "Coordinador"));
+            repository.save(new Usuario("Instructor Demo", "instructor@esfocar.cl",
+                    UsuarioService.hash("instr123"), "Instructor"));
         };
     }
 }

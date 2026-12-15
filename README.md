@@ -63,7 +63,7 @@ Documentación interactiva (Swagger): `http://localhost:8081/swagger-ui.html` y 
    ```bash
    mvnw spring-boot:run
    ```
-3. Al primer arranque, `ms-usuarios` crea las cuentas demo: `admin@esfocar.cl / admin123` y `docente@esfocar.cl / demo123`.
+3. Al primer arranque, `ms-usuarios` crea una cuenta demo por rol: `admin@esfocar.cl / admin123` (Administrador), `coordinador@esfocar.cl / coord123` (Coordinador), `docente@esfocar.cl / demo123` (Docente) e `instructor@esfocar.cl / instr123` (Instructor). Si la base ya tenía usuarios, no se crean de nuevo.
 
 ## 🛠️ Tecnologías
 
